@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Birthday Wishes 🎉</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #fff;
+            font-size: 40px;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            max-width: 500px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+        input, textarea {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #ff4081;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #e91e63;
+        }
+        .wish {
+            background: #f1f1f1;
+            margin: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎉 It's My Birthday 🎂</h1>
+<p>Reply karke mujhe birthday wish karo ❤️</p>
+
+<div class="box">
+    <input type="text" id="name" placeholder="Your Name">
+    <textarea id="message" placeholder="Your Birthday Wish"></textarea>
+    <button onclick="addWish()">Send Wish 🎁</button>
+
+    <h3>💌 Birthday Wishes</h3>
+    <div id="wishList"></div>
+</div>
+
+<script>
+    function addWish() {
+        var name = document.getElementById("name").value;
+        var message = document.getElementById("message").value;
+
+        if (name === "" || message === "") {
+            alert("Please name aur wish dono likho 😊");
+            return;
+        }
+
+        var wishDiv = document.createElement("div");
+        wishDiv.className = "wish";
+        wishDiv.innerHTML = "<b>" + name + ":</b><br>" + message;
+
+        document.getElementById("wishList").appendChild(wishDiv);
+
+        document.getElementById("name").value = "";
+        document.getElementById("message").value = "";
+    }
+</script>
+
+</body>
+</html>
